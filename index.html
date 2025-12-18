@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEET 2027: Revised Syllabus (NTA 2025)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@300;400;600;800&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #0b0f19; color: #e2e8f0; }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+        .glass-panel { background: rgba(17, 24, 39, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(75, 85, 99, 0.4); }
+        
+        input[type="date"] {
+            background-color: #1f2937;
+            color: #f3f4f6;
+            border: 1px solid #374151;
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            font-family: 'Inter', sans-serif;
+            color-scheme: dark;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-950">
+
+    <header class="border-b border-slate-800 bg-slate-900/90 sticky top-0 z-50 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-4">
+                <div class="bg-emerald-500/10 p-3 rounded-lg border border-emerald-500/20">
+                    <i class="fas fa-check-double text-emerald-400 text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold text-white">NEET 2027 <span class="text-emerald-400">REVISED</span></h1>
+                    <p class="text-[10px] text-slate-400 uppercase tracking-widest">NTA 2025 Syllabus (Deleted Topics Removed)</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-3 bg-slate-800 p-2 rounded-lg border border-slate-700">
+                <label class="text-xs text-slate-400 font-bold uppercase mr-1">Jump to:</label>
+                <input type="date" id="main-date-picker" onchange="handleDatePick(this)">
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl mx-auto px-4 py-6 w-full grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <div class="lg:col-span-4 space-y-6">
+            <div class="glass-panel rounded-2xl p-6 shadow-xl relative overflow-hidden">
+                <h2 class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-4">Syllabus Completion</h2>
+                <div class="relative w-40 h-40 mx-auto">
+                    <canvas id="progressChart"></canvas>
+                    <div class="absolute inset-0 flex items-center justify-center flex-col">
+                        <span id="progress-text" class="text-3xl font-black text-white">0%</span>
+                    </div>
+                </div>
+                <div class="mt-6 space-y-2">
+                    <div class="flex justify-between text-xs font-medium text-slate-400"><span>Physics</span><span id="phy-stat">0%</span></div>
+                    <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden"><div id="phy-bar" class="bg-purple-500 h-full w-0"></div></div>
+                    
+                    <div class="flex justify-between text-xs font-medium text-slate-400"><span>Chemistry</span><span id="chem-stat">0%</span></div>
+                    <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden"><div id="chem-bar" class="bg-amber-500 h-full w-0"></div></div>
+                    
+                    <div class="flex justify-between text-xs font-medium text-slate-400"><span>Biology</span><span id="bio-stat">0%</span></div>
+                    <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden"><div id="bio-bar" class="bg-emerald-500 h-full w-0"></div></div>
+                </div>
+            </div>
+
+            <div class="p-4 bg-red-900/20 border border-red-900/50 rounded-xl">
+                <h3 class="text-red-400 font-bold text-xs uppercase mb-2"><i class="fas fa-trash-alt mr-2"></i>Permanently Deleted</h3>
+                <p class="text-xs text-red-200/70 leading-relaxed">
+                    Transport, Mineral Nutrition, Digestion, Solid State, Surface Chem, Polymers, Metallurgy, Hydrogen, s-Block, Transistors, Rolling Motion.
+                </p>
+            </div>
+        </div>
+
+        <div class="lg:col-span-8 space-y-4">
+            <div class="flex justify-between items-end border-b border-slate-800 pb-4">
+                <div>
+                    <h2 id="display-date-text" class="text-2xl font-bold text-white">Today</h2>
+                    <p id="display-day-type" class="text-emerald-400 mono text-xs mt-1">ACTIVE STUDY DAY</p>
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="shiftDate(-1)" class="w-8 h-8 rounded bg-slate-800 hover:bg-slate-700 text-white flex items-center justify-center transition"><i class="fas fa-chevron-left"></i></button>
+                    <button onclick="shiftDate(1)" class="w-8 h-8 rounded bg-slate-800 hover:bg-slate-700 text-white flex items-center justify-center transition"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+
+            <div id="tasks-area" class="space-y-3">
+                </div>
+        </div>
+
+    </main>
+
+    <script>
+        // --- UPDATED SYLLABUS DATA (NTA 2025/2027 COMPLIANT) ---
+        // Days increased significantly due to deletion of 20+ chapters
+        
+        const syllabusData = {
+            physics: [
+                { class: 11, name: "Math Tools (Calc, Trig, Vectors)", parts: 10 },
+                { class: 11, name: "Units & Measurements", parts: 5 },
+                { class: 11, name: "Motion in Straight Line", parts: 8 },
+                { class: 11, name: "Motion in a Plane", parts: 9 },
+                { class: 11, name: "Laws of Motion", parts: 10 },
+                { class: 11, name: "Work, Energy & Power", parts: 9 },
+                { class: 11, name: "System of Particles (No Rolling)", parts: 12 },
+                { class: 11, name: "Gravitation (No Geo-Sat)", parts: 8 },
+                { class: 11, name: "Mech. Properties of Solids", parts: 5 },
+                { class: 11, name: "Mech. Properties of Fluids", parts: 9 },
+                { class: 11, name: "Thermal Properties", parts: 6 },
+                { class: 11, name: "Thermodynamics (No Engines)", parts: 7 },
+                { class: 11, name: "Kinetic Theory", parts: 5 },
+                { class: 11, name: "Oscillations", parts: 8 },
+                { class: 11, name: "Waves (No Doppler)", parts: 8 },
+                // Class 12
+                { class: 12, name: "Electric Charges & Fields", parts: 10 },
+                { class: 12, name: "Electrostatic Potential", parts: 9 },
+                { class: 12, name: "Current Electricity", parts: 11 },
+                { class: 12, name: "Moving Charges & Magnetism", parts: 10 },
+                { class: 12, name: "Magnetism & Matter (Reduced)", parts: 5 },
+                { class: 12, name: "EMI", parts: 7 },
+                { class: 12, name: "Alternating Current", parts: 8 },
+                { class: 12, name: "EM Waves", parts: 4 },
+                { class: 12, name: "Ray Optics", parts: 14 },
+                { class: 12, name: "Wave Optics", parts: 9 },
+                { class: 12, name: "Dual Nature", parts: 6 },
+                { class: 12, name: "Atoms", parts: 5 },
+                { class: 12, name: "Nuclei (No Radioactivity Props)", parts: 5 },
+                { class: 12, name: "Semiconductors (No Transistor)", parts: 8 }
+            ],
+            chemistry: [
+                // DELETED: States of Matter, Hydrogen, s-Block, Env Chem
+                { class: 11, name: "Some Basic Concepts", parts: 8 },
+                { class: 11, name: "Structure of Atom", parts: 9 },
+                { class: 11, name: "Periodicity", parts: 6 },
+                { class: 11, name: "Chemical Bonding", parts: 14 },
+                { class: 11, name: "Thermodynamics", parts: 10 },
+                { class: 11, name: "Equilibrium", parts: 14 },
+                { class: 11, name: "Redox Reactions", parts: 5 },
+                { class: 11, name: "Intro to p-Block (Trends Only)", parts: 4 }, 
+                { class: 11, name: "Organic: GOC & Purification", parts: 15 },
+                { class: 11, name: "Hydrocarbons", parts: 12 },
+                // Class 12 (DELETED: Solid State, Surface, Metallurgy, Polymers, Everyday Life)
+                { class: 12, name: "Solutions", parts: 9 },
+                { class: 12, name: "Electrochemistry", parts: 9 },
+                { class: 12, name: "Chemical Kinetics", parts: 8 },
+                { class: 12, name: "d and f Block Elements", parts: 8 },
+                { class: 12, name: "Coordination Compounds", parts: 9 },
+                { class: 12, name: "Haloalkanes & Haloarenes", parts: 8 },
+                { class: 12, name: "Alcohols, Phenols, Ethers", parts: 8 },
+                { class: 12, name: "Aldehydes, Ketones, Carboxylic", parts: 12 },
+                { class: 12, name: "Amines", parts: 6 },
+                { class: 12, name: "Biomolecules", parts: 6 }
+            ],
+            biology: [
+                { class: 11, name: "The Living World", parts: 4 },
+                { class: 11, name: "Biological Classification", parts: 6 },
+                { class: 11, name: "Plant Kingdom", parts: 7 },
+                { class: 11, name: "Animal Kingdom", parts: 9 },
+                { class: 11, name: "Morphology (New Families Added)", parts: 8 },
+                { class: 11, name: "Anatomy", parts: 6 },
+                { class: 11, name: "Structural Org (Frog Only)", parts: 5 },
+                { class: 11, name: "Cell: The Unit of Life", parts: 7 },
+                { class: 11, name: "Biomolecules", parts: 8 },
+                { class: 11, name: "Cell Cycle & Division", parts: 6 },
+                { class: 11, name: "Photosynthesis", parts: 8 },
+                { class: 11, name: "Respiration in Plants", parts: 6 },
+                { class: 11, name: "Plant Growth (No Vernalization)", parts: 5 },
+                { class: 11, name: "Breathing & Exchange", parts: 6 },
+                { class: 11, name: "Body Fluids & Circulation", parts: 7 },
+                { class: 11, name: "Excretory Products", parts: 6 },
+                { class: 11, name: "Locomotion & Movement", parts: 7 },
+                { class: 11, name: "Neural Control (No Eye/Ear)", parts: 6 },
+                { class: 11, name: "Chemical Coordination", parts: 6 },
+                // Class 12 (DELETED: Repro in Org, Strat for Enhancement, Env Issues)
+                { class: 12, name: "Sexual Repro. in Flowering Plants", parts: 8 },
+                { class: 12, name: "Human Reproduction", parts: 8 },
+                { class: 12, name: "Reproductive Health", parts: 5 },
+                { class: 12, name: "Principles of Inheritance", parts: 12 },
+                { class: 12, name: "Molecular Basis of Inheritance", parts: 12 },
+                { class: 12, name: "Evolution", parts: 8 },
+                { class: 12, name: "Human Health & Disease", parts: 8 },
+                { class: 12, name: "Microbes in Human Welfare", parts: 5 },
+                { class: 12, name: "Biotech: Principles", parts: 7 },
+                { class: 12, name: "Biotech: Applications", parts: 5 },
+                { class: 12, name: "Organisms & Populations", parts: 6 },
+                { class: 12, name: "Ecosystem", parts: 5 },
+                { class: 12, name: "Biodiversity", parts: 5 }
+            ]
+        };
+
+        const START_DATE_STR = "2025-12-22"; 
+        const BOARD_START = "2027-01-15";
+        const BOARD_END = "2027-02-28";
+        
+        let currentDate = new Date(); 
+
+        if(new Date(currentDate.toDateString()) < new Date(START_DATE_STR)) {
+            currentDate = new Date(START_DATE_STR);
+        }
+
+        // --- ENGINE ---
+
+        function getSchedule(date) {
+            const dateStr = date.toISOString().split('T')[0];
+            const startStr = START_DATE_STR;
+            
+            if(dateStr >= BOARD_START && dateStr <= BOARD_END) return { type: 'BOARDS', tasks: generateBoardTasks() };
+
+            const dayOfWeek = date.getDay(); 
+            const d = date.getDate();
+            const lastDayOfMonth = new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate();
+
+            if(dayOfWeek === 0) return { type: 'SUNDAY', tasks: generateSundayTasks() };
+            if(d >= lastDayOfMonth - 1) return { type: 'BACKLOG', tasks: generateBacklogTasks() };
+
+            const validStudyDays = countValidStudyDays(startStr, dateStr);
+            
+            return { 
+                type: 'STUDY', 
+                tasks: [
+                    getTaskForSubject('physics', validStudyDays),
+                    getTaskForSubject('chemistry', validStudyDays),
+                    getTaskForSubject('biology', validStudyDays),
+                    { title: "Revision", desc: "Short Notes + 50 MCQs", color: "text-white" }
+                ] 
+            };
+        }
+
+        function countValidStudyDays(startStr, currentStr) {
+            let count = 0;
+            let cursor = new Date(startStr);
+            while(cursor.toISOString().split('T')[0] < currentStr) {
+                if(!isBreakDay(cursor)) count++;
+                cursor.setDate(cursor.getDate() + 1);
+            }
+            return count;
+        }
+
+        function isBreakDay(date) {
+            const day = date.getDay();
+            const d = date.getDate();
+            const lastDay = new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate();
+            const str = date.toISOString().split('T')[0];
+            return day === 0 || d >= lastDay - 1 || (str >= BOARD_START && str <= BOARD_END);
+        }
+
+        function getTaskForSubject(subject, dayIndex) {
+            const syllabus = syllabusData[subject];
+            let usedDays = 0;
+            
+            for(let chapter of syllabus) {
+                if(dayIndex < usedDays + chapter.parts) {
+                    const currentPart = dayIndex - usedDays + 1;
+                    let color = subject === 'biology' ? "text-emerald-400" : (subject === 'chemistry' ? "text-amber-400" : "text-purple-400");
+                    return {
+                        subject: subject.toUpperCase(),
+                        chapter: chapter.name,
+                        desc: `Part ${currentPart} of ${chapter.parts}`,
+                        color: color
+                    };
+                }
+                usedDays += chapter.parts;
+            }
+            return { subject: subject.toUpperCase(), chapter: "Revision", desc: "Syllabus Complete", color: "text-slate-500" };
+        }
+
+        // --- UI ---
+
+        function generateBoardTasks() {
+            return [
+                { title: "NIOS Physics", desc: "Derivations Focus", color: "text-orange-400" },
+                { title: "NIOS Chem", desc: "Theory Writing", color: "text-orange-400" },
+                { title: "NIOS Bio", desc: "Diagram Labeling", color: "text-orange-400" }
+            ];
+        }
+
+        function generateSundayTasks() {
+            return [
+                { title: "Mock Test", desc: "Full Syllabus Test (3hr 20m)", color: "text-red-400" },
+                { title: "Analysis", desc: "Deep Dive into Errors", color: "text-red-400" }
+            ];
+        }
+
+        function generateBacklogTasks() {
+            return [
+                { title: "Buffer Day", desc: "Clear Backlogs / Extra Q-Bank", color: "text-yellow-400" }
+            ];
+        }
+
+        function render() {
+            document.getElementById('main-date-picker').value = currentDate.toISOString().split('T')[0];
+            document.getElementById('display-date-text').innerText = currentDate.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+
+            const schedule = getSchedule(currentDate);
+            const container = document.getElementById('tasks-area');
+            container.innerHTML = '';
+            document.getElementById('display-day-type').innerText = schedule.type === 'STUDY' ? 'ACTIVE SYLLABUS' : schedule.type;
+
+            schedule.tasks.forEach(task => {
+                if(task.subject) {
+                    container.innerHTML += `
+                    <div class="bg-slate-800/50 p-4 rounded-xl border border-slate-700/50 flex justify-between items-center group hover:border-emerald-500/30 transition-all">
+                        <div>
+                            <span class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">${task.subject}</span>
+                            <h4 class="text-lg font-bold text-slate-100 group-hover:text-white transition-colors">${task.chapter}</h4>
+                            <p class="${task.color} text-xs font-mono font-bold mt-1 bg-slate-900/50 inline-block px-2 py-1 rounded border border-slate-800">${task.desc}</p>
+                        </div>
+                    </div>`;
+                } else {
+                    container.innerHTML += `
+                    <div class="bg-slate-800/30 p-4 rounded-xl border border-slate-700/50">
+                        <h4 class="text-lg font-bold text-white">${task.title}</h4>
+                        <p class="${task.color} text-sm">${task.desc}</p>
+                    </div>`;
+                }
+            });
+            updateChart();
+        }
+
+        function handleDatePick(input) { currentDate = new Date(input.value); render(); }
+        function shiftDate(days) { currentDate.setDate(currentDate.getDate() + days); render(); }
+
+        function updateChart() {
+            // Calculated purely by time passed for demo
+            const start = new Date(START_DATE_STR);
+            const end = new Date("2027-05-02");
+            const now = new Date();
+            let pct = Math.max(0, Math.min(100, Math.round(((now - start)/(end - start))*100)));
+
+            document.getElementById('progress-text').innerText = pct + "%";
+            document.getElementById('phy-stat').innerText = pct + "%";
+            document.getElementById('chem-stat').innerText = pct + "%";
+            document.getElementById('bio-stat').innerText = pct + "%";
+            document.getElementById('phy-bar').style.width = pct + "%";
+            document.getElementById('chem-bar').style.width = pct + "%";
+            document.getElementById('bio-bar').style.width = pct + "%";
+
+            if(window.myChart) window.myChart.destroy();
+            window.myChart = new Chart(document.getElementById('progressChart').getContext('2d'), {
+                type: 'doughnut',
+                data: { datasets: [{ data: [pct, 100-pct], backgroundColor: ['#10b981', '#1f2937'], borderWidth: 0 }] },
+                options: { cutout: '85%', events: [] }
+            });
+        }
+
+        render();
+    </script>
+</body>
+</html>
